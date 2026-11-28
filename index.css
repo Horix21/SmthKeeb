@@ -1,0 +1,611 @@
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono:wght@400&display=swap");
+
+:root {
+	--background: #211a1d;
+	--main: #e2b714;
+
+	--accent: #192929;
+
+	--text: #747474;
+	--wrong: #ed6a5a;
+	--unfocused: #494547;
+	--overflow: #733a35;
+	--graph-instant: #8d8f91;
+	--graph-average: #f0ebee;
+
+	--discord-blurple: #5865f2;
+
+	--font-size-s: 1.66vh;
+	--font-size-m: 2vh;
+	--font-size-l: 2.29vh;
+	--font-size-xl: 2.5vh;
+	--font-size-xxl: 3.33vh;
+	--font-size-xxxl: 3.75vh;
+
+	--font-family-stm: "Share Tech Mono";
+}
+
+* {
+	z-index: 5;
+	user-select: none;
+}
+
+body {
+	margin: 0px;
+	padding: 0px;
+	background-color: var(--background);
+	user-select: none;
+}
+
+.content {
+	width: 100%;
+	height: 100vh;
+	display: grid;
+	grid-template-columns: [whitespace1] 4.3% [col1] 91.4% [whitespace3] 4.3%; /* col1: 14.15% + 16.3% + 18% + 30.15% + 11.4% + 2.4% */
+	grid-template-rows: [whitespace4] 3.5vh [row1] 5.5vh [whitespace4] 12vh [row2] 72.7vh [whitespace6] 6.3vh; /* row2: 18vh + 6.5vh + 13vh + 19vh */
+}
+
+.navbar {
+	grid-column: 2;
+	grid-row: 2;
+	display: grid;
+	grid-template-columns: [cone] 12.31% [div] 0.15% [ctwo] 24.64% [whitespace7] 62.9%;
+	grid-template-rows: [rone] 100%;
+}
+
+.logo {
+	grid-column: 1;
+	grid-row: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.logo-svg {
+	width: auto;
+	height: 42.5%;
+}
+
+.divider {
+	grid-column: 2;
+	grid-row: 1;
+	display: flex;
+	align-items: center;
+	background-color: var(--accent);
+}
+
+.buttons {
+	grid-column: 3;
+	grid-row: 1;
+	display: flex;
+	align-items: center;
+	margin-left: 7.5%;
+	gap: 5%;
+}
+
+.button-svg {
+	width: 88.88%;
+	height: auto;
+}
+
+.adjustments-container {
+	grid-column: 2;
+	grid-row: 2 / span 3;
+	display: grid;
+	grid-template-columns: [cone] 53% [ctwo] 21.2% [div] 2.2% [cthree] 21.5% [cfour] 2.3%;
+	grid-template-rows: [rone] 6.23% [rtwo] 93.77%;
+}
+
+.adjustments-button {
+	grid-column: 5;
+	grid-row: 1;
+	width: 100%;
+	height: 100%;
+	background-color: var(--accent);
+	border-radius: 1.75vh 0.5vh 0.5vh 1.75vh;
+	display: flex;
+	justify-content: center;
+}
+
+.adjustments-panel-container {
+	grid-column: 4 / span 2;
+	grid-row: 1 / span 2;
+}
+
+
+
+.cantuse {
+	color: var(--main);
+    font-size: var(--font-size-xxxl);
+	font-family: var(--font-family-stm);
+}
+
+.adjustments-button-icon {
+	align-self: center;
+}
+
+.body {
+	grid-column: 2;
+	grid-row: 4;
+	display: grid;
+	grid-template-columns: [cone] 15.31% [ctwo] 17.64% [cthree] 19.48% [cfour] 32.63% [cfive] 12.34% [csix] 2.6%;
+	grid-template-rows: [whitespace8] 10% [rone] 35% [whitespace9] 21% [rtwo] 34%;
+	z-index: 1;
+}
+
+.main-container {
+	grid-column: 2 / span 3;
+	grid-row: 2;
+	display: grid;
+	grid-template-columns: [cone] 100%;
+	grid-template-rows: [rone] 72.5% [rtwo] 27.5%;
+}
+
+.quick-tips-container {
+	grid-column: 1 / span 3;
+	grid-row: 4;
+	display: flex;
+	align-items: start;
+	justify-content: end;
+    flex-direction: column;
+}
+
+.quick-tip {
+	width: 100%;	
+	margin-bottom: 1.75%;
+}
+
+.key {
+    background-color: var(--main);
+    border-radius: 0.5vh;
+    color: var(--background);
+    display: inline-block;
+    font-size: var(--font-size-m);
+	font-family: var(--font-family-stm);
+    margin: 0 1%;
+    padding: 1vh 1.75%;
+}
+
+.key-divider {
+	position: relative;
+    color: var(--text);
+    display: inline-block;
+    font-size: var(--font-size-xxl);
+	font-family: var(--font-family-stm);
+    margin: 0 1.75%;
+	top: 7.5%;
+}
+
+.key-text {
+	position: relative;
+    color: var(--text);
+	display: inline;
+    font-size: var(--font-size-xl);
+	font-family: var(--font-family-stm);
+    padding: 0 1.75%;
+}
+
+.vkeeb-container {
+	grid-column: 4 / span 3;
+	grid-row: 4;
+	display: flex;
+	align-items: start;
+}
+
+.text-container {
+	grid-column: 1;
+	grid-row: 1;
+	display: flex;
+	align-items: start;
+}
+
+.text {
+	color: var(--unfocused);
+	font-size: var(--font-size-xxxl);
+	font-family: var(--font-family-stm);
+}
+
+.input-container {
+	grid-column: 1;
+	grid-row: 2;
+	display: flex;
+}
+
+.input-field {
+	width: 100%;
+	height: 80%;
+	background-color: transparent;
+	border: 0.6vh solid #192929;
+	opacity: 50%;
+	border-radius: 1vh;
+	color: var(--unfocused);
+	font-size: var(--font-size-xxl);
+	font-family: var(--font-family-stm);
+	outline: none;
+	transition: opacity 0.15s;
+	justify-self: center;
+}
+
+.input-field:focus {
+	border: 0.6vh solid #192929;
+	border-radius: 1vh;
+	opacity: 100%;
+}
+
+/* ---------- Typing area ---------- */
+/* .text-container shows VISIBLE_LINES (3) lines: 3 x 6.1vh just fits its ~18.4vh height */
+.text-container {
+	overflow: hidden;
+}
+
+.text {
+	position: relative; /* caret and letters are measured from here */
+	line-height: 6.1vh;
+	transition: transform 0.2s ease, opacity 0.15s;
+}
+
+.no-glide {
+	transition: none !important;
+}
+
+.word {
+	display: inline-block; /* a word never wraps mid-word */
+}
+
+/* Only letters are coloured; the spaces between words are bare text nodes. */
+.letter.correct { color: var(--main); }
+.letter.wrong   { color: var(--wrong); }
+.letter.extra   { color: var(--overflow); }
+.letter.missed  { color: var(--wrong); opacity: 0.6; }
+
+.caret {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0.3vh;
+	border-radius: 1px;
+	background-color: var(--main);
+	pointer-events: none;
+	transition: transform 0.12s ease-out; /* this is the glide */
+	animation: blink 1s steps(1) infinite;
+}
+
+.caret.typing {
+	animation: none;
+}
+
+@keyframes blink {
+	50% { opacity: 0; }
+}
+
+.timer-container {
+	grid-column: 2;
+	grid-row: 1;
+	display: flex;
+	align-items: end;
+}
+
+.timer {
+	color: var(--main);
+	font-size: var(--font-size-xxl);
+	font-family: var(--font-family-stm);
+}
+
+/* Safari won't let you type in an input that has user-select: none */
+.input-field {
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+button.key {
+	border: none;
+	cursor: pointer;
+}
+
+/* ---------- Results screen ---------- */
+.results {
+	grid-column: 2 / span 4;
+	grid-row: 1 / span 4;
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	gap: 3vh;
+	animation: rise 0.3s ease-out;
+}
+
+.content.finished .results { display: flex; }
+.content.finished .main-container,
+.content.finished .quick-tips-container,
+.content.finished .timer-container { display: none; }
+
+.results-main {
+	display: flex;
+	flex-direction: column;
+}
+
+.results-wpm {
+	color: var(--main);
+	font-size: 12vh;
+	font-family: var(--font-family-stm);
+	line-height: 1;
+}
+
+.results-stats {
+	display: grid;
+	grid-template-columns: repeat(2, auto);
+	gap: 1.5vh;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column;
+	min-width: 16vh;
+	padding: 1.6vh 2.4vh;
+	background-color: var(--accent);
+	border-radius: 1.75vh 0.5vh 0.5vh 1.75vh;
+}
+
+.stat-label {
+	color: var(--text);
+	font-size: var(--font-size-xl);
+	font-family: var(--font-family-stm);
+}
+
+.stat-value {
+	color: var(--main);
+	font-size: var(--font-size-xxxl);
+	font-family: var(--font-family-stm);
+}
+
+.results-actions {
+	display: flex;
+	align-items: center;
+}
+
+@keyframes rise {
+	from { opacity: 0; transform: translateY(1.5vh); }
+}
+
+/* ---------- Adjustments panel (Esc toggles it) ---------- */
+.adjustments-container {
+	pointer-events: none; /* only the tab and the open panel take clicks */
+}
+
+.adjustments-container > * {
+	pointer-events: auto;
+}
+
+.adjustments-button {
+	padding: 0;
+	border: none;
+	cursor: pointer;
+}
+
+.adjustments-button-icon {
+	width: auto;
+	height: 2.2vh;
+}
+
+.adjustments-panel-container {
+	display: none;
+	flex-direction: column;
+	gap: 3vh;
+	padding: 3vh;
+	background-color: var(--accent);
+	border-radius: 1.75vh 0.5vh 0.5vh 1.75vh;
+	box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5); /* dims the page behind it */
+}
+
+.adjustments-container.open .adjustments-panel-container {
+	display: flex;
+}
+
+.panel-title {
+	color: var(--main);
+	font-size: var(--font-size-xxl);
+	font-family: var(--font-family-stm);
+}
+
+.panel-group {
+	display: flex;
+	flex-direction: column;
+	gap: 1vh;
+}
+
+.panel-label {
+	color: var(--text);
+	font-size: var(--font-size-l);
+	font-family: var(--font-family-stm);
+}
+
+.panel-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1vh;
+}
+
+.option {
+	padding: 0.8vh 1.75vh;
+	border: 0.3vh solid var(--unfocused);
+	border-radius: 0.5vh;
+	background: transparent;
+	color: var(--text);
+	font-size: var(--font-size-m);
+	font-family: var(--font-family-stm);
+	cursor: pointer;
+	transition: color 0.15s, background-color 0.15s;
+}
+
+.option:hover {
+	color: var(--main);
+}
+
+.option.selected {
+	border-color: var(--main);
+	background-color: var(--main);
+	color: var(--background);
+}
+
+
+/* ---------- Mode groups in the panel ---------- */
+.panel-group[hidden] {
+	display: none;
+}
+
+/* ---------- Results graph ---------- */
+.results-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 3vh 6vh;
+}
+
+.results-graph-container {
+	display: flex;
+	flex-direction: column;
+	gap: 1vh;
+}
+
+.graph-legend {
+	display: flex;
+	gap: 2.5vh;
+}
+
+.legend {
+	display: flex;
+	align-items: center;
+	gap: 0.8vh;
+	color: var(--text);
+	font-size: var(--font-size-s);
+	font-family: var(--font-family-stm);
+}
+
+.legend::before {
+	content: "";
+	width: 2.2vh;
+	height: 0.4vh;
+	border-radius: 1px;
+}
+
+.legend.instant::before { background-color: var(--graph-instant); }
+.legend.average::before { background-color: var(--graph-average); }
+.legend.errors::before {
+	content: "\00d7"; /* the x used for errors on the graph */
+	width: auto;
+	height: auto;
+	color: var(--wrong);
+	font-size: var(--font-size-xl);
+	line-height: 1;
+}
+
+.results-graph {
+	position: relative; /* for the tooltip */
+	height: 26vh;
+	font-size: var(--font-size-s); /* drawGraph() sizes padding from this */
+	background-color: var(--accent);
+	border-radius: 1.75vh 0.5vh 0.5vh 1.75vh;
+}
+
+.results-graph svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.graph-grid {
+	stroke: var(--unfocused);
+	stroke-width: 1;
+}
+
+.graph-label {
+	fill: var(--text);
+	font-size: var(--font-size-s);
+	font-family: var(--font-family-stm);
+}
+
+.graph-line {
+	fill: none;
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.graph-line.instant { stroke: var(--graph-instant); }
+.graph-line.average { stroke: var(--graph-average); }
+.graph-dot.average  { fill: var(--graph-average); }
+
+.graph-error {
+	fill: none;
+	stroke: var(--wrong);
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+
+.graph-guide {
+	stroke: var(--text);
+	stroke-width: 1;
+	stroke-dasharray: 3 3;
+}
+
+.graph-tooltip {
+	position: absolute;
+	display: none;
+	padding: 0.8vh 1.2vh;
+	background-color: var(--background);
+	border-radius: 0.5vh;
+	color: var(--text);
+	font-size: var(--font-size-s);
+	font-family: var(--font-family-stm);
+	line-height: 1.5;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.tip-errors  { color: var(--wrong); }
+.tip-average { color: var(--graph-average); }
+.tip-instant { color: var(--graph-instant); }
+
+
+/* ---------- Typing directly over the text ---------- */
+/* The real input stays focused to capture keystrokes, but you never see it. */
+.input-container {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.text-container.unfocused .text {
+	opacity: 0.35;
+}
+
+.text-container.unfocused .caret {
+	opacity: 0;
+	animation: none;
+}
+
+
+/* ---------- Hidden navbar buttons and display toggles ---------- */
+.buttons[hidden] {
+	display: none;
+}
+
+.timer-container {
+	gap: 3vh;
+}
+
+.live-stat {
+	color: var(--text);
+	font-size: var(--font-size-xxl);
+	font-family: var(--font-family-stm);
+}
+
+/* main.js puts these classes on .content from the "show" options in the panel */
+.content.hide-timer .timer,
+.content.hide-wpm .live-wpm,
+.content.hide-accuracy .live-accuracy,
+.content.hide-keybinds .quick-tips-container {
+	display: none;
+}
