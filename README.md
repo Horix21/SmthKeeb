@@ -21,6 +21,9 @@ You type directly over the words, a caret glides along with you, and when the te
 - **Live readouts** (timer, WPM, accuracy) that you can show or hide.
 - **Languages:** English and Romanian (Romanian is written without diacritics, so you only need a normal keyboard).
 - **Settings are remembered** between visits (mode, durations, language and display options), stored in your browser's `localStorage`.
+- **Personal bests and history.** Every finished test is saved, and the results screen shows a crown when you set a new personal best.
+- **Stats page** with totals, a personal-best table, a chart of your recent speed and a list of past tests, all filterable by test type.
+- **Sync between devices** by exporting and importing your data, either as a file or as a short code you can paste. Importing merges the histories instead of overwriting them.
 
 ## Using it
 
@@ -41,6 +44,51 @@ The adjustments panel (`Esc`, or the tab at the top right) lets you change the m
 - **Accuracy** is correct keystrokes divided by all keystrokes. A space counts as correct only if it ends a fully correct word, and backspaces are not counted.
 - **Words** is the number of correctly typed words out of the words you finished.
 - The graph is built from a log of every keystroke, so the last point of the white line equals your final WPM.
+
+## Stats, history and syncing
+
+### What is saved
+
+Each finished test is stored in your browser as one small record: date, mode, length, language, WPM, accuracy, errors, correct words and time. The most recent 500 tests are kept. Personal bests are stored separately, so they are never lost when old tests drop off the list.
+
+- A **personal best** is tracked for each combination of mode, length and language (for example "time 30s · english").
+- A test only counts towards a personal best if its accuracy is at least **90%**, so a fast but sloppy run can't take the record. It is still saved in your history. You can change this with `MIN_PB_ACCURACY` at the top of `index.js`.
+- Tests where nothing was typed correctly are not saved.
+
+### The stats page
+
+Click the bar-chart icon in the navbar. You get four summary cards (tests, time typed, average WPM and best WPM), a table of your personal bests, a chart of your last 50 tests (hover for details) and a list of your last 100 tests. The drop-down at the top filters the cards, chart and list to one type of test.
+
+Opening the stats page abandons the test you were in, and closing it (`Esc` or the close button) starts a new one.
+
+The stats page has its own link, `#stats` (for example `https://your-site/#stats`). Refreshing keeps you on it, you can bookmark it, and the browser's Back button closes it.
+
+### Syncing between devices
+
+The site has no server and no accounts, so everything is stored on the device you used. To move your data to another device, use the **data** section at the bottom of the adjustments panel (`Esc`):
+
+| Button | What it does |
+| --- | --- |
+| **export** | Downloads all your data as a `.json` file |
+| **import** | Reads a file you exported and merges it into this device |
+| **copy code** | Puts your data in the box as a short text code (and copies it) |
+| **apply code** | Merges the code in the box into this device |
+| **clear** | Deletes the saved history and personal bests on this device (asks first) |
+
+To copy your history from device A to device B, press **copy code** on A, send the code to yourself (a chat app or a note works fine), paste it into the box on B and press **apply code**. Files work the same way with **export** and **import**. To make both devices identical, do it once in the other direction too.
+
+Importing is a **merge**, not a replacement:
+
+- Each test has a unique id, so a test that is already on the device is never added twice. Importing the same file or code again is harmless.
+- For personal bests, the better one wins.
+- Imported data is checked before it is used. Anything invalid is skipped and the page tells you how many tests were skipped.
+- Settings such as the mode and which items are shown are not synced, so each device keeps its own.
+
+### Privacy
+
+Nothing is sent anywhere. There are no accounts, no analytics and no network requests apart from loading the page, its word lists and the font. Your data lives in your browser's `localStorage` under the keys `smthkeeb-data` and `smthkeeb-settings`. Clearing your browser's site data deletes it, and private windows don't keep it, so export a copy if you care about your history.
+
+Syncing that happens automatically in the background would need a server or a hosted database with logins, which this project deliberately doesn't have.
 
 ## Running it locally
 
@@ -100,7 +148,8 @@ All colors are CSS variables at the top of `index.css` (`--background`, `--main`
 ## Not done yet
 
 - Zen mode (`Alt` + `Enter` is reserved for a virtual keyboard, `Alt` + `Z` for zen mode). The hints for them are shown but the features do not exist yet.
-- The leaderboard, stats, donate and about buttons in the navbar. They are hidden for now; remove the `hidden` attribute on the `.buttons` element in `index.html` to bring them back once they have pages.
+- The leaderboard, donate and about buttons in the navbar. They are hidden for now; remove the `hidden` attribute from them in `index.html` once they have pages.
+- Automatic background sync (see the privacy note above for what it would need).
 
 ## License
 

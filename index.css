@@ -609,3 +609,207 @@ button.key {
 .content.hide-keybinds .quick-tips-container {
 	display: none;
 }
+
+
+/* ---------- Personal best line on the results screen ---------- */
+.results-pb {
+	color: var(--text);
+	font-size: var(--font-size-m);
+	font-family: var(--font-family-stm);
+}
+
+.results-pb.new {
+	color: var(--main);
+}
+
+/* Crown next to the wpm label, shown by main.js only when a test sets a new personal best */
+.results-label-row {
+	display: flex;
+	align-items: center;
+	gap: 1vh;
+}
+
+.results-crown {
+	display: none;
+}
+
+.results-crown.shown {
+	display: inline-flex;
+	animation: pop 0.4s ease-out;
+}
+
+.results-crown svg {
+	width: auto;
+	height: 2.8vh;
+	fill: var(--main);
+}
+
+@keyframes pop {
+	0%   { transform: scale(0.4); opacity: 0; }
+	70%  { transform: scale(1.2); opacity: 1; }
+	100% { transform: scale(1); }
+}
+
+/* ---------- Stats button in the navbar ---------- */
+.stats {
+	cursor: pointer;
+}
+
+.stats:hover .button-svg {
+	opacity: 0.7;
+}
+
+/* ---------- Stats screen ---------- */
+.stats-screen {
+	grid-column: 2 / span 4;
+	grid-row: 1 / span 4;
+	display: none;
+	flex-direction: column;
+	gap: 2vh;
+	min-height: 0;
+	animation: rise 0.3s ease-out;
+}
+
+/* Declared after .content.finished .results, so the stats screen wins. */
+.content.stats-open .stats-screen { display: flex; }
+.content.stats-open .results,
+.content.stats-open .main-container,
+.content.stats-open .quick-tips-container,
+.content.stats-open .timer-container { display: none; }
+
+.stats-header {
+	display: flex;
+	align-items: center;
+	gap: 3vh;
+}
+
+.stats-close {
+	display: flex;
+	align-items: center;
+	margin-left: auto;
+}
+
+.stats-filter {
+	padding: 0.8vh 1.4vh;
+	border: 0.3vh solid var(--unfocused);
+	border-radius: 0.5vh;
+	background-color: var(--accent);
+	color: var(--text);
+	font-size: var(--font-size-m);
+	font-family: var(--font-family-stm);
+	outline: none;
+	cursor: pointer;
+}
+
+.stats-filter:focus {
+	border-color: var(--main);
+}
+
+.stats-columns {
+	flex: 1;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 3vh;
+	min-height: 0;
+}
+
+.stats-column {
+	display: flex;
+	flex-direction: column;
+	gap: 2vh;
+	min-height: 0;
+}
+
+.stats-cards {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5vh;
+}
+
+.stats-cards .stat {
+	min-width: 0;
+}
+
+.stats-section {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	gap: 1vh;
+	min-height: 0;
+}
+
+/* the progress chart keeps its own fixed height, the history list takes the rest */
+.stats-section-chart {
+	flex: none;
+}
+
+.stats-list {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding-right: 1vh;
+}
+
+.stats-row {
+	display: grid;
+	grid-template-columns: 1.6fr 1fr 0.8fr 1.1fr;
+	gap: 1vh;
+	padding: 0.7vh 0;
+	border-bottom: 1px solid var(--accent);
+	color: var(--text);
+	font-size: var(--font-size-m);
+	font-family: var(--font-family-stm);
+	white-space: nowrap;
+}
+
+.stats-row .wpm {
+	color: var(--main);
+}
+
+.stats-row.head {
+	position: sticky;
+	top: 0;
+	background-color: var(--background);
+	color: var(--unfocused);
+}
+
+.stats-empty {
+	padding: 2vh 0;
+	color: var(--unfocused);
+	font-size: var(--font-size-m);
+	font-family: var(--font-family-stm);
+}
+
+.graph-line.progress { stroke: var(--main); }
+.graph-dot.progress  { fill: var(--main); }
+
+/* ---------- Data tools in the panel ---------- */
+.adjustments-panel-container {
+	overflow-y: auto;
+}
+
+.sync-code {
+	width: 100%;
+	padding: 0.8vh 1vh;
+	border: 0.3vh solid var(--unfocused);
+	border-radius: 0.5vh;
+	outline: none;
+	resize: none;
+	background-color: var(--background);
+	color: var(--text);
+	font-size: var(--font-size-s);
+	font-family: var(--font-family-stm);
+	user-select: text;
+	-webkit-user-select: text; /* Safari won't let you type with user-select: none */
+}
+
+.sync-code:focus {
+	border-color: var(--main);
+}
+
+.panel-note {
+	min-height: 1.5em;
+	color: var(--text);
+	font-size: var(--font-size-s);
+	font-family: var(--font-family-stm);
+}
